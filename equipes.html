@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draveil Tennis de Table – Équipes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Les équipes de Draveil Tennis de Table en images : Nationale, R1, départementales et jeunes. Découvrez les équipes et les jours de compétition (vendredi soir et samedi après-midi)." />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --primary: #e11d2f;
+      --primary-dark: #991b1b;
+      --accent: #facc15;
+      --text: #ffffff;
+      --muted: #cbd5f5;
+      --border: #374151;
+      --card: #111827;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827, #020617 60%),
+        radial-gradient(circle at bottom, #111827, #020617 80%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* HEADER */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 10, 15, 0.96),
+        rgba(12, 10, 15, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(107, 114, 128, 0.6);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      height: 48px;
+      width: auto;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 0.15rem 0.6rem 0.1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #f97373, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      position: relative;
+      padding-bottom: 0.25rem;
+      overflow: hidden;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: -110%;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: left 0.25s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      left: 0;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #ef44441f, #111827);
+      color: #fee2e2;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 22px;
+      height: 2px;
+      background: #f9fafb;
+      border-radius: 999px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.6rem 1.4rem 0.9rem;
+      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid rgba(75, 85, 99, 0.7);
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .burger {
+        display: flex;
+      }
+      .mobile-menu.show {
+        display: flex;
+      }
+    }
+
+    /* LAYOUT */
+
+    main {
+      padding-top: 4.5rem;
+    }
+
+    section {
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: #fff;
+    }
+
+    /* CARDS / GRIDS */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1.4rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 1.7rem 1.6rem 1.5rem;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0%, rgba(248, 113, 113, 0.13), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .badge-ligue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(248, 113, 113, 0.15);
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      color: #fecaca;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-ligue span {
+      font-size: 0.9rem;
+    }
+
+    .small {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+    }
+
+    /* DIVISIONS */
+
+    .divisions-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .division-card {
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: 1.1rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .division-name {
+      font-weight: 700;
+    }
+
+    .division-level {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fecaca;
+      margin-bottom: 0.15rem;
+    }
+
+    .division-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.8);
+      color: #a7f3d0;
+      margin-top: 0.4rem;
+    }
+
+    /* GRILLE D'ÉQUIPES EN IMAGES UNIQUEMENT */
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .team-card {
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: 1.3rem;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 1rem 1.1rem 1rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .team-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .team-division {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #fecaca;
+    }
+
+    .team-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .team-tagline {
+      font-size: 0.83rem;
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+    }
+
+    .team-photo {
+      margin-top: 0.2rem;
+      position: relative;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: #020617;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      filter: saturate(1.1);
+      transition: transform 0.6s ease;
+    }
+
+    .team-card:hover .team-photo img {
+      transform: scale(1.05);
+    }
+
+    .team-copy {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.5rem;
+      border-radius: 999px;
+      padding: 0.14rem 0.55rem;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    .team-label {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.5rem;
+      border-radius: 999px;
+      padding: 0.14rem 0.55rem;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    .team-badge-top {
+      position: absolute;
+      left: 0.6rem;
+      top: 0.55rem;
+      border-radius: 999px;
+      padding: 0.14rem 0.55rem;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    /* LÉGENDE / INFOS */
+
+    .legend {
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend ul {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .legend li {
+      margin-bottom: 0.2rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 1.2rem 1.5rem 1.3rem;
+      background: #020617;
+      margin-top: 1rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: #fecaca;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <img
+          src="images/logo-draveiltt.png"
+          alt="Draveil Tennis de Table"
+          class="nav-logo"
+        />
+        <div class="nav-brand">
+          <span class="nav-brand-title">DRAVEIL TT</span>
+          <span class="nav-brand-sub">Tennis de table à Draveil</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="draveiltt.html#top">Accueil</a>
+        <a href="club.html">Le club</a>
+        <a href="draveiltt.html#stats">Chiffres</a>
+        <a href="draveiltt.html#infos">Infos</a>
+        <a href="equipes.html" class="active">Équipes</a>
+        <a href="draveiltt.html#tarifs">Tarifs</a>
+        <a href="actualite.html">Actualités</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="draveiltt.html#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Administrateur</a>
+        <button class="nav-cta" onclick="window.location.href='contact.html'">
+          S’inscrire
+        </button>
+      </div>
+
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="draveiltt.html#top">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="draveiltt.html#stats">Chiffres</a>
+      <a href="draveiltt.html#infos">Infos</a>
+      <a href="equipes.html" class="active">Équipes</a>
+      <a href="draveiltt.html#tarifs">Tarifs</a>
+      <a href="actualite.html">Actualités</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="draveiltt.html#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html">Administrateur</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <a href="draveiltt.html#equipes" class="back-link">← Retour à l’accueil</a>
+
+        <h1 class="section-title"><span>Équipes</span> Draveil TT</h1>
+        <p class="section-subtitle">
+          Les équipes du club présentées uniquement en images : Nationale, R1, niveaux départementaux et jeunes.
+          Les compétitions ont lieu <strong>le vendredi soir</strong> et <strong>le samedi après-midi</strong>.<br />
+          La <strong>Nationale</strong> et la <strong>R1</strong> jouent le <strong>samedi après-midi</strong>.
+        </p>
+
+        <div class="grid-2">
+          <!-- Bloc gauche : présentation générale -->
+          <div class="card">
+            <div class="card-title">Organisation sportive du club 🏓</div>
+            <p class="small">
+              Draveil TT aligne plusieurs équipes en championnats. Chaque équipe a son identité, son ambiance
+              et ses objectifs. Toute la partie technique est coordonnée par l’entraîneur
+              <strong>Carlos Campar</strong>, en lien étroit avec le président <strong>Gilles Jaubard</strong>.
+            </p>
+            <div class="badge-ligue" style="margin-top:0.8rem;">
+              <span>⭐</span> Objectif : progresser ensemble
+            </div>
+            <p class="small" style="margin-top:0.5rem;">
+              Les rencontres se déroulent principalement <strong>le vendredi soir</strong> pour les équipes
+              départementales/régionales, et <strong>le samedi après-midi</strong> pour la
+              <strong>Nationale</strong> et la <strong>R1</strong>.
+            </p>
+            <div class="pill-row">
+              <div class="pill">Équipes seniors</div>
+              <div class="pill">Équipes jeunes</div>
+              <div class="pill">Championnats officiels</div>
+              <div class="pill">Coupes & tournois</div>
+            </div>
+          </div>
+
+          <!-- Bloc droit : résumé divisions -->
+          <div class="card">
+            <div class="card-title">Niveaux & divisions</div>
+            <p class="small">
+              Exemple de structure à adapter avec les vraies divisions du club (Nationale, R1, D1, D2, etc.).
+            </p>
+            <div class="divisions-row">
+              <div class="division-card">
+                <div class="division-level">Équipe 1</div>
+                <div class="division-name">Nationale</div>
+                <p class="small">
+                  Matchs le <strong>samedi après-midi</strong>, plus haut niveau du club.
+                </p>
+                <div class="division-badge">Niveau national</div>
+              </div>
+              <div class="division-card">
+                <div class="division-level">Équipe 2</div>
+                <div class="division-name">Régionale 1 (R1)</div>
+                <p class="small">
+                  Équipe forte, également programmée le <strong>samedi après-midi</strong>.
+                </p>
+                <div class="division-badge">R1 – Haute intensité</div>
+              </div>
+              <div class="division-card">
+                <div class="division-level">Équipe 3+</div>
+                <div class="division-name">Départementales</div>
+                <p class="small">
+                  Rencontres le <strong>vendredi soir</strong>, avec une très bonne ambiance.
+                </p>
+                <div class="division-badge">Vendredi soir</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Les équipes séniores : UNIQUEMENT DES IMAGES -->
+        <h2 class="section-title" style="margin-top:2.8rem;"><span>Les équipes</span> séniores</h2>
+        <p class="section-subtitle">
+          Uniquement des photos d’équipes et de joueurs. Remplace les images d’exemple par les vraies photos du club.
+        </p>
+
+        <div class="teams-grid">
+          <!-- ÉQUIPE NATIONALE -->
+          <div class="team-card">
+            <div class="team-header">
+              <div>
+                <div class="team-name">Équipe 1</div>
+                <div class="team-division">Nationale</div>
+              </div>
+              <span class="team-division">Samedi après-midi</span>
+            </div>
+            <div class="team-meta">
+              Rencontres de haut niveau, jouées le <strong>samedi après-midi</strong>.
+            </div>
+            <div class="team-tagline">
+              Photo officielle de la Nationale : tous les joueurs alignés avec le maillot du club.
+            </div>
+            <div class="team-photo">
+              <!-- Remplace par la vraie photo de l'équipe Nationale -->
+              <img src="https://images.pexels.com/photos/1432035/pexels-photo-1432035.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                   alt="Équipe Nationale de Draveil TT - photo d'équipe (exemple)" />
+              <div class="team-badge-top">Nationale</div>
+              <div class="team-label">Samedi après-midi</div>
+              <div class="team-copy">© DraveilTT</div>
+            </div>
+          </div>
+
+          <!-- ÉQUIPE R1 -->
+          <div class="team-card">
+            <div class="team-header">
+              <div>
+                <div class="team-name">Équipe 2</div>
+                <div class="team-division">Régionale 1 (R1)</div>
+              </div>
+              <span class="team-division">Samedi après-midi</span>
+            </div>
+            <div class="team-meta">
+              L’équipe R1 joue aussi le <strong>samedi après-midi</strong>, juste en dessous du niveau national.
+            </div>
+            <div class="team-tagline">
+              Idéal pour une belle photo d’équipe dynamique : joueurs en tenue autour des tables.
+            </div>
+            <div class="team-photo">
+              <!-- Remplace par la vraie photo de l'équipe R1 -->
+              <img src="https://images.pexels.com/photos/587040/pexels-photo-587040.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                   alt="Équipe R1 de Draveil TT - photo d'équipe (exemple)" />
+              <div class="team-badge-top">R1</div>
+              <div class="team-label">Samedi après-midi</div>
+              <div class="team-copy">© DraveilTT</div>
+            </div>
+          </div>
+
+          <!-- ÉQUIPE DÉPARTEMENTALE (ex D1) -->
+          <div class="team-card">
+            <div class="team-header">
+              <div>
+                <div class="team-name">Équipe 3</div>
+                <div class="team-division">Départementale (ex D1)</div>
+              </div>
+              <span class="team-division">Vendredi soir</span>
+            </div>
+            <div class="team-meta">
+              Rencontres programmées le <strong>vendredi soir</strong>.
+            </div>
+            <div class="team-tagline">
+              Photo d’une équipe soudée, parfaite pour montrer la convivialité du club.
+            </div>
+            <div class="team-photo">
+              <!-- Remplace par la vraie photo de l'équipe départementale -->
+              <img src="https://images.pexels.com/photos/209977/pexels-photo-209977.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                   alt="Équipe départementale de Draveil TT - photo d'équipe (exemple)" />
+              <div class="team-badge-top">Vendredi soir</div>
+              <div class="team-label">Départementale</div>
+              <div class="team-copy">© DraveilTT</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉQUIPES JEUNES : UNIQUEMENT DES IMAGES -->
+        <h2 class="section-title" style="margin-top:2.8rem;"><span>Équipes jeunes</span> & formation</h2>
+        <p class="section-subtitle">
+          Les jeunes sont l’avenir du club, encadrés par <strong>Carlos Campar</strong>. Ici aussi, uniquement des
+          photos de groupes et de joueurs en action.
+        </p>
+
+        <div class="teams-grid">
+          <!-- ÉQUIPE JEUNES 1 -->
+          <div class="team-card">
+            <div class="team-header">
+              <div>
+                <div class="team-name">Équipe Jeunes 1</div>
+                <div class="team-division">Jeunes – Championnat</div>
+              </div>
+              <span class="team-division">Compétitions jeunes</span>
+            </div>
+            <div class="team-meta">
+              Groupe motivé qui découvre ou confirme en championnat.
+            </div>
+            <div class="team-tagline">
+              Photo à prendre avec tous les jeunes et l’entraîneur, dans la salle de Draveil.
+            </div>
+            <div class="team-photo">
+              <!-- Remplace par la vraie photo Jeunes 1 -->
+              <img src="https://images.pexels.com/photos/3660206/pexels-photo-3660206.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                   alt="Équipe jeunes de Draveil TT - photo (exemple)" />
+              <div class="team-badge-top">Jeunes 1</div>
+              <div class="team-label">Championnat</div>
+              <div class="team-copy">© DraveilTT</div>
+            </div>
+          </div>
+
+          <!-- ÉQUIPE JEUNES 2 / DÉTECTION -->
+          <div class="team-card">
+            <div class="team-header">
+              <div>
+                <div class="team-name">Équipe Jeunes 2</div>
+                <div class="team-division">Détection / École de ping</div>
+              </div>
+              <span class="team-division">Formation</span>
+            </div>
+            <div class="team-meta">
+              Groupe de découverte, idéal pour les plus jeunes qui commencent le ping.
+            </div>
+            <div class="team-tagline">
+              Belle photo des enfants en train de jouer, raquette à la main, encadrés par le club.
+            </div>
+            <div class="team-photo">
+              <!-- Remplace par la vraie photo Jeunes 2 -->
+              <img src="https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                   alt="Jeune joueur de Draveil TT - photo (exemple)" />
+              <div class="team-badge-top">Jeunes 2</div>
+              <div class="team-label">École de ping</div>
+              <div class="team-copy">© DraveilTT</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LÉGENDE / INFOS COMPLÉMENTAIRES -->
+        <div class="legend">
+          <strong>À personnaliser :</strong>
+          <ul>
+            <li>Remplace chaque image d’exemple par une vraie photo de tes équipes et joueurs.</li>
+            <li>Tu peux ajouter ou supprimer des blocs <code>.team-card</code> selon le nombre réel d’équipes.</li>
+            <li>Les compétitions se jouent <strong>le vendredi soir</strong> et <strong>le samedi après-midi</strong> (Nationale & R1 le samedi après-midi).</li>
+            <li>Le copyright <strong>© DraveilTT</strong> est présent sur chaque photo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Draveil Tennis de Table – Équipes.</div>
+      <div><a href="contact.html">Contacter le club</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burger && burger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("show");
+    });
+  </script>
+</body>
+</html>

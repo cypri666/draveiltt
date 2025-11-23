@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draveil Tennis de Table – Journal des Actualités</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Journal vintage des actualités du Draveil Tennis de Table : articles publiés par l’administrateur du club, résultats, vie du club, stages et informations importantes." />
+  <meta name="robots" content="index,follow" />
+
+  <!-- SEO / Open Graph -->
+  <meta property="og:title" content="Draveil Tennis de Table – Journal des actualités" />
+  <meta property="og:description" content="Retrouvez les actualités du club sous forme de journal vintage : articles complets publiés par l’administrateur." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://draveiltt.fr/actualites.html" />
+  <meta property="og:image" content="images/logo-draveiltt.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="images/logo-draveiltt.png" type="image/png" />
+
+  <style>
+    :root {
+      --primary: #7a1b16;        /* rouge foncé vintage */
+      --accent: #c99a41;         /* doré papier */
+      --ink: #2b2118;            /* couleur encre */
+      --paper: #f7f1dd;          /* fond papier */
+      --paper-dark: #e8ddc0;
+      --border: #b8a47c;
+      --muted: #6f5c46;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      min-height: 100vh;
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at top left, #f3e7c8, #e1d3af 50%),
+        radial-gradient(circle at bottom, #d2c299, #f4edd7 75%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* HEADER (on garde un style propre mais un peu plus “classique”) */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 60;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(36,25,18,0.96), rgba(36,25,18,0.92));
+      border-bottom: 1px solid rgba(227, 191, 126, 0.7);
+    }
+
+    .nav {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #f5e9d4;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      height: 46px;
+      width: auto;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 0.12rem 0.55rem 0.08rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e8dcc4;
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: #f4d58d;
+      transition: width 0.25s ease-out;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.78rem;
+      border: 1px solid #f4d58d;
+      background: #4b3321;
+      color: #fdf2d2;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.05);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 22px;
+      height: 2px;
+      background: #f9f4e3;
+      border-radius: 999px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .burger.active span:nth-child(1) {
+      transform: translateY(4px) rotate(40deg);
+    }
+    .burger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .burger.active span:nth-child(3) {
+      transform: translateY(-4px) rotate(-40deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.6rem 1.4rem 0.9rem;
+      background: #261910;
+      border-bottom: 1px solid rgba(227, 191, 126, 0.7);
+      color: #f5e9d4;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mobile-menu a:hover {
+      color: #f4d58d;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .mobile-menu.show { display: flex; }
+    }
+
+    main {
+      padding-top: 4.8rem;
+    }
+
+    section {
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* BANDEAU JOURNAL VINTAGE */
+
+    .news-hero {
+      position: relative;
+    }
+
+    .news-hero-inner {
+      position: relative;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .back-link::before {
+      content: "←";
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+    }
+
+    .newspaper-banner {
+      text-align: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 3px double var(--border);
+      position: relative;
+    }
+
+    .newspaper-banner::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -5px;
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .banner-subtitle {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .banner-title {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-top: 0.25rem;
+      font-weight: 700;
+    }
+
+    .banner-title span {
+      color: var(--primary);
+    }
+
+    .banner-meta {
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    /* BLOC GAZETTE */
+
+    .newspaper-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 12px;
+      border: 1px solid rgba(110, 88, 54, 0.8);
+      box-shadow:
+        0 18px 45px rgba(0,0,0,0.35),
+        0 0 0 10px rgba(255,255,255,0.35);
+      padding: 1.8rem 1.6rem 2.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newspaper-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(transparent 0, rgba(0,0,0,0.03) 1px);
+      background-size: 100% 22px; /* lignes horizontales comme une feuille */
+      mix-blend-mode: multiply;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .newspaper-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .gazette-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .gazette-edition {
+      font-weight: 600;
+    }
+
+    .gazette-date {
+      font-style: italic;
+    }
+
+    .gazette-city {
+      font-weight: 500;
+    }
+
+    /* LAYOUT ARTICLES : UNE + COLONNES */
+
+    .gazette-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .gazette-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .articles-left,
+    .articles-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    /* ARTICLE STYLE JOURNAL VINTAGE */
+
+    .article {
+      position: relative;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(145, 118, 74, 0.6);
+    }
+
+    .article:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .article-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .article-date {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #8b6b3a;
+      margin-bottom: 0.1rem;
+    }
+
+    .article-admin {
+      font-size: 0.7rem;
+      color: #8b6b3a;
+      font-style: italic;
+      margin-bottom: 0.4rem;
+    }
+
+    .article-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .article-title-main {
+      font-size: 1.6rem;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 0.3rem 0;
+      margin-bottom: 0.45rem;
+    }
+
+    .article-chapo {
+      font-size: 0.9rem;
+      color: #3a2c1d;
+      margin-bottom: 0.65rem;
+      font-style: italic;
+    }
+
+    .article-body {
+      font-size: 0.9rem;
+      color: #4a3926;
+      column-count: 1;
+      column-gap: 1.6rem;
+      text-align: justify;
+    }
+
+    @media (min-width: 920px) {
+      .article-body.article-body-main {
+        column-count: 2;
+      }
+    }
+
+    .article-body p {
+      margin-bottom: 0.7rem;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 2.8rem;
+      line-height: 1;
+      padding-right: 0.26rem;
+      padding-top: 0.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .article-image {
+      margin: 0.65rem 0 0.8rem;
+      border: 1px solid rgba(124, 94, 50, 0.8);
+      background: var(--paper-dark);
+    }
+
+    .article-image img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+      filter: sepia(0.35) contrast(1.02);
+    }
+
+    .article-image-caption {
+      font-size: 0.75rem;
+      color: #7a6245;
+      padding: 0.3rem 0.45rem 0.4rem;
+      border-top: 1px solid rgba(124, 94, 50, 0.8);
+      font-style: italic;
+    }
+
+    .article-footer {
+      margin-top: 0.3rem;
+      font-size: 0.75rem;
+      color: #7a6245;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .article-tags {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .article-signature {
+      font-style: italic;
+    }
+
+    /* PETITES RUBRIQUES DROITE (ENCADRÉS) */
+
+    .box-small {
+      font-size: 0.85rem;
+      color: #4a3926;
+    }
+
+    .box-small-title {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .box-list {
+      list-style: square;
+      padding-left: 1.1rem;
+    }
+
+    .box-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .box-highlight {
+      border: 1px dashed var(--border);
+      padding: 0.6rem 0.6rem 0.65rem;
+      background: rgba(248, 243, 227, 0.85);
+      font-size: 0.83rem;
+      margin-top: 0.8rem;
+    }
+
+    .box-highlight strong {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    /* BAS DE PAGE JOURNAL */
+
+    .gazette-footer-note {
+      margin-top: 1rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .gazette-footer-note a {
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .gazette-footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER SITE */
+
+    footer {
+      border-top: 1px solid rgba(110, 88, 54, 0.8);
+      padding: 1.2rem 1.5rem 1.3rem;
+      background: #221710;
+      margin-top: 1rem;
+      color: #f4ead5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner a {
+      color: #f4d58d;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-tag {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    /* BOUTON RETOUR EN HAUT */
+
+    #backToTop {
+      position: fixed;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid #755635;
+      background: #f4d58d;
+      color: #2b2118;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      font-size: 1.1rem;
+      z-index: 65;
+    }
+
+    #backToTop.show {
+      display: flex;
+    }
+
+    /* ANIMATIONS D'APPARITION DOUCES */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <img
+          src="images/logo-draveiltt.png"
+          alt="Draveil Tennis de Table"
+          class="nav-logo"
+        />
+        <div class="nav-brand">
+          <span class="nav-brand-title">DRAVEIL TT</span>
+          <span class="nav-brand-sub">Tennis de table à Draveil</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="draveiltt.html#top">Accueil</a>
+        <a href="club.html">Le club</a>
+        <a href="draveiltt.html#stats">Chiffres</a>
+        <a href="draveiltt.html#infos">Infos</a>
+        <a href="equipes.html">Équipes</a>
+        <a href="draveiltt.html#tarifs">Tarifs</a>
+        <a href="actualites.html" class="active">Actualités</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="draveiltt.html#faq">FAQ</a>
+        <a href="admin.html">Administrateur</a>
+        <a href="contact.html">Contact</a>
+        <button class="nav-cta" onclick="window.location.href='contact.html'">
+          S’inscrire
+        </button>
+      </div>
+
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="draveiltt.html#top">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="draveiltt.html#stats">Chiffres</a>
+      <a href="draveiltt.html#infos">Infos</a>
+      <a href="equipes.html">Équipes</a>
+      <a href="draveiltt.html#tarifs">Tarifs</a>
+      <a href="actualites.html" class="active">Actualités</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="draveiltt.html#faq">FAQ</a>
+      <a href="admin.html">Administrateur</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="news-hero" id="top">
+      <div class="container news-hero-inner">
+        <a href="draveiltt.html#news" class="back-link reveal">Retour à l’accueil</a>
+
+        <div class="newspaper-banner reveal">
+          <div class="banner-subtitle">Journal officiel du club de tennis de table de Draveil</div>
+          <h1 class="banner-title">
+            <span>Le Journal</span> de Draveil TT
+          </h1>
+          <div class="banner-meta">
+            Édition des actualités – Articles publiés par l’administrateur du club
+          </div>
+        </div>
+
+        <div class="newspaper-wrapper reveal">
+          <div class="newspaper-inner">
+            <div class="gazette-header-row">
+              <span class="gazette-edition">Édition n° 1 – Saison 2024 / 2025</span>
+              <span class="gazette-date">Dernière mise à jour : 15 mars 2025</span>
+              <span class="gazette-city">Draveil, Essonne</span>
+            </div>
+
+            <div class="gazette-grid">
+              <!-- Colonne gauche : grande UNE + article -->
+              <div class="articles-left">
+                <!-- ARTICLE PRINCIPAL (UNE) -->
+                <article class="article">
+                  <div class="article-label">Résultats – Équipe fanion (R1)</div>
+                  <div class="article-date">Samedi 15 mars 2025</div>
+                  <div class="article-admin">
+                    Article mis en ligne par l’administrateur du club
+                  </div>
+
+                  <h2 class="article-title article-title-main">
+                    Draveil TT signe une victoire de prestige en Régionale 1
+                  </h2>
+
+                  <p class="article-chapo">
+                    Dans une salle pleine à la Rue Ferdinand Buisson, l’équipe fanion de Draveil TT
+                    a livré un match intense et s’est imposée au terme d’une rencontre serrée,
+                    offrant au public un spectacle digne des belles heures du ping.
+                  </p>
+
+                  <div class="article-image">
+                    <img src="images/news-r1-victoire.jpg" alt="Victoire de l'équipe fanion de Draveil TT à domicile en R1" />
+                    <div class="article-image-caption">
+                      Avant le début des simples : la présentation de l’équipe fanion sous les applaudissements des supporters.
+                    </div>
+                  </div>
+
+                  <div class="article-body article-body-main">
+                    <p class="dropcap">
+                      Dès l’entame, la rencontre prend des allures de soirée particulière.
+                      Les premiers échanges sont accrochés, les échanges fusent, et
+                      la salle s’embrase au rythme des rallyes. Draveil TT prend un léger avantage
+                      en remportant deux des trois premiers simples, grâce à une solide maîtrise
+                      dans les fins de sets.
+                    </p>
+                    <p>
+                      Les doubles jouent ensuite un rôle décisif. Travaillés en détail
+                      à l’entraînement, les automatismes se mettent en place au bon moment.
+                      Les paires draveilloises remportent deux points précieux qui font basculer
+                      la rencontre en faveur du club local. À 7–5, la tension est à son comble,
+                      mais l’équipe gère avec sang-froid les derniers échanges pour conclure 8–6.
+                    </p>
+                    <p>
+                      Au-delà du résultat comptable, c’est l’état d’esprit affiché
+                      qui marque les esprits : encouragements permanents sur le banc,
+                      attitude irréprochable à la table et respect de l’adversaire.
+                      Le public répond présent, encourage, applaudit, et participe pleinement
+                      à la dynamique positive de la soirée.
+                    </p>
+                    <p>
+                      Cette victoire permet à Draveil TT de rester bien placée
+                      dans sa poule de Régionale 1 et de continuer à nourrir
+                      de belles ambitions pour la suite de la saison.  
+                      Prochain rendez-vous déjà coché : un nouveau match à domicile,
+                      qui s’annonce une nouvelle fois riche en émotions.
+                    </p>
+                  </div>
+
+                  <div class="article-footer">
+                    <span class="article-tags">Rubrique : Résultats & championnat</span>
+                    <span class="article-signature">Rédaction : Administrateur Draveil TT</span>
+                  </div>
+                </article>
+
+                <!-- SECOND ARTICLE GAUCHE -->
+                <article class="article">
+                  <div class="article-label">Jeunes – Critérium départemental</div>
+                  <div class="article-date">Mercredi 5 mars 2025</div>
+                  <div class="article-admin">
+                    Article mis en ligne par l’administrateur du club
+                  </div>
+
+                  <h2 class="article-title">
+                    Critérium jeunes : des podiums et une belle cohésion de groupe
+                  </h2>
+
+                  <p class="article-chapo">
+                    Pour certains, c’était une première expérience en compétition officielle.
+                    Pour d’autres, l’occasion de confirmer leurs progrès.
+                    Tous sont repartis avec des matches disputés, des leçons apprises
+                    et l’envie de revenir encore plus forts.
+                  </p>
+
+                  <div class="article-image">
+                    <img src="images/news-jeunes-criterium.jpg" alt="Jeunes de Draveil TT au critérium départemental" />
+                    <div class="article-image-caption">
+                      Fin de journée souriante pour les jeunes Draveillois, entourés de leurs parents et de l’encadrement.
+                    </div>
+                  </div>
+
+                  <div class="article-body">
+                    <p class="dropcap">
+                      Toute la journée, les jeunes licenciés de Draveil TT se sont
+                      succédé aux tables du critérium départemental. Les premiers tours
+                      ont parfois été marqués par le trac, mais très vite, les automatismes
+                      travaillés à l’entraînement ont repris le dessus.
+                    </p>
+                    <p>
+                      Les plus expérimentés se hissent jusqu’aux phases finales,
+                      parfois après plusieurs victoires au couteau. Quelques podiums viennent
+                      récompenser les efforts fournis depuis le début de l’année,
+                      mais l’important reste l’expérience accumulée face à des adversaires variés.
+                    </p>
+                    <p>
+                      L’encadrement souligne le sérieux des jeunes à la table,
+                      et remercie les parents pour leur présence et leurs encouragements.
+                      Cette journée de critérium vient confirmer que l’école de ping
+                      de Draveil TT dispose d’un groupe investi, soudé
+                      et désireux de progresser ensemble.
+                    </p>
+                  </div>
+
+                  <div class="article-footer">
+                    <span class="article-tags">Rubrique : Jeunes & école de ping</span>
+                    <span class="article-signature">Rédaction : Administrateur Draveil TT</span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Colonne droite : brèves, stages, blocs infos -->
+              <div class="articles-right">
+                <!-- BLOC STAGE -->
+                <article class="article box-small">
+                  <div class="box-small-title">Stage de printemps – Semaine de mars</div>
+                  <p>
+                    Un stage encadré par <strong>Carlos Campar</strong> est organisé
+                    à la salle de Draveil au printemps.  
+                    Au programme : travail technique le matin, matchs dirigés l’après-midi,
+                    conseils tactiques et moments de convivialité.
+                  </p>
+
+                  <div class="box-highlight">
+                    <p>
+                      <strong>Infos pratiques</strong><br />
+                      • Public : jeunes & adultes licenciés<br />
+                      • Lieu : 53 Rue Ferdinand Buisson, Draveil<br />
+                      • Inscriptions : via la page <a href="contact.html">Contact</a> du site.
+                    </p>
+                  </div>
+
+                  <div class="article-footer">
+                    <span class="article-tags">Rubrique : Stages & vacances</span>
+                    <span class="article-signature">Publié par l’administrateur</span>
+                  </div>
+                </article>
+
+                <!-- BREVES RESULTATS -->
+                <article class="article box-small">
+                  <div class="box-small-title">Brèves du week-end</div>
+                  <ul class="box-list">
+                    <li>Les équipes départementales signent plusieurs belles victoires à domicile.</li>
+                    <li>Des rencontres très serrées en jeunes, avec des matchs décidés à la belle.</li>
+                    <li>Le club house a fait le plein après les rencontres de samedi.</li>
+                  </ul>
+
+                  <div class="box-highlight">
+                    <p>
+                      <strong>À noter</strong><br />
+                      Les feuilles de match complètes sont consultables via les outils FFTT.
+                      Les principaux résultats sont repris dans ce journal au fil de la saison.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- INFO CLUB -->
+                <article class="article box-small">
+                  <div class="box-small-title">Vie du club</div>
+                  <p>
+                    Draveil TT poursuit son développement avec un nombre de licenciés stable
+                    et une présence sur l’ensemble des compétitions majeures du secteur :
+                    championnats, critérium, stages et animations internes.
+                  </p>
+                  <p>
+                    De nouveaux licenciés ont rejoint le club depuis la rentrée.
+                    L’accent reste mis sur l’accueil des débutants, la progression des jeunes
+                    et la convivialité autour des rencontres de championnat.
+                  </p>
+                  <div class="article-footer">
+                    <span class="article-tags">Rubrique : Vie du club</span>
+                    <span class="article-signature">Administrateur Draveil TT</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="gazette-footer-note">
+              Les actualités sont rédigées et mises en ligne par l’administrateur du club Draveil TT.  
+              Pour proposer un article, une photo ou une brève, contacte le club via la page
+              <a href="contact.html">Contact</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Draveil Tennis de Table – Le Journal des actualités.</div>
+      <div class="footer-right">
+        <span class="footer-tag">Draveil TT – Journal vintage, résultats & vie du club.</span>
+        <a href="contact.html">Contacter le club</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <button id="backToTop" aria-label="Remonter en haut de la page">↑</button>
+
+  <script>
+    // Année footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Burger menu
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (burger) {
+      burger.addEventListener("click", () => {
+        burger.classList.toggle("active");
+        mobileMenu.classList.toggle("show");
+      });
+    }
+    mobileMenu?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("show");
+        burger.classList.remove("active");
+      });
+    });
+
+    // Bouton retour haut
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 250) backToTopBtn.classList.add("show");
+      else backToTopBtn.classList.remove("show");
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Animations reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>

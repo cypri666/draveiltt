@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draveil TT – Administration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Espace administrateur du site Draveil Tennis de Table." />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0b1120;
+      --primary: #e11d2f;
+      --primary-dark: #991b1b;
+      --accent: #facc15;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #374151;
+      --card: #111827;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827, #020617 60%),
+        radial-gradient(circle at bottom, #0b1120, #020617 80%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* HEADER / NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 10, 15, 0.96),
+        rgba(12, 10, 15, 0.85),
+        transparent
+      );
+      border-bottom: 1px solid rgba(107, 114, 128, 0.6);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      height: 44px;
+      border-radius: 999px;
+      background: #fff;
+      padding: 0.15rem 0.6rem 0.1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #f97373, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      position: relative;
+      padding-bottom: 0.25rem;
+      overflow: hidden;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: -110%;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: left 0.25s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      left: 0;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+    }
+
+    .badge-admin {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border: 1px solid rgba(248, 113, 113, 0.8);
+      background: radial-gradient(circle at top left, #ef44441f, #111827);
+      color: #fee2e2;
+    }
+
+    /* LAYOUT */
+    main {
+      padding: 2.5rem 1.5rem 2.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    .page-title span {
+      color: var(--primary);
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .grid-dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1.3rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 1.5rem 1.6rem 1.4rem;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      opacity: 0;
+      background: radial-gradient(circle at 10% 0%, rgba(248, 113, 113, 0.12), transparent 55%);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .page-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .page-card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .page-card-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .page-card-file {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      color: #e5e7eb;
+    }
+
+    .page-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(17, 24, 39, 0.95);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .btn-primary {
+      border-color: rgba(248, 113, 113, 0.9);
+      background: linear-gradient(135deg, var(--primary), #f97373, var(--accent));
+      color: #111827;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(31, 41, 55, 0.95);
+    }
+
+    .btn-small {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.72rem;
+    }
+
+    /* ACTUALITES */
+    .badge-news {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #fecaca;
+      margin-bottom: 0.3rem;
+    }
+
+    .field-group {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    input[type="text"],
+    textarea {
+      border-radius: 0.75rem;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text);
+      padding: 0.5rem 0.7rem;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.7);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .help-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .news-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .news-preview {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .preview-item {
+      border-radius: 0.8rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .preview-date {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #fecaca;
+    }
+
+    .preview-title {
+      font-weight: 700;
+      margin-top: 0.1rem;
+      margin-bottom: 0.1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 1rem 1.5rem 1.2rem;
+      background: #020617;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <img src="images/logo-draveiltt.png" alt="Draveil Tennis de Table" class="nav-logo" />
+        <div class="nav-brand">
+          <span class="nav-brand-title">DRAVEIL TT</span>
+          <span class="nav-brand-sub">Espace administrateur</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="draveiltt.html">Site public</a>
+        <a href="admin.html" class="active">Administrateur</a>
+        <span class="badge-admin">Mode admin</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">
+        Tableau de bord <span>Draveil TT</span>
+      </h1>
+      <p class="page-subtitle">
+        Depuis cette page, tu peux accéder rapidement aux principales pages du site
+        (<strong>draveiltt.html</strong>, <strong>club.html</strong>, <strong>galerie.html</strong>,
+        <strong>actualites.html</strong>, <strong>contact.html</strong>) et préparer tes actualités.
+      </p>
+
+      <div class="grid-dashboard">
+        <!-- COLONNE GAUCHE : PAGES -->
+        <section class="card">
+          <h2 class="card-title">Pages du site</h2>
+          <p class="card-sub">
+            Clique sur <strong>Voir la page</strong> pour ouvrir la version publique.
+            Tu pourras plus tard relier ces boutons à un vrai back-office (PHP, base de données, etc.).
+          </p>
+
+          <div class="pages-grid">
+            <!-- Page accueil / draveiltt.html -->
+            <article class="page-card">
+              <div class="page-card-header">
+                <div>
+                  <div class="page-card-title">Accueil – Draveil TT</div>
+                  <div class="page-card-file">Fichier : draveiltt.html</div>
+                </div>
+                <span class="pill">Page principale</span>
+              </div>
+              <div class="page-card-actions">
+                <a href="draveiltt.html" class="btn btn-primary" target="_blank" rel="noopener">
+                  👁️ Voir la page
+                </a>
+                <button class="btn btn-ghost btn-small" type="button">
+                  ✏️ Éditer (à relier)
+                </button>
+              </div>
+            </article>
+
+            <!-- Page club.html -->
+            <article class="page-card">
+              <div class="page-card-header">
+                <div>
+                  <div class="page-card-title">Le club</div>
+                  <div class="page-card-file">Fichier : club.html</div>
+                </div>
+                <span class="pill">Infos club</span>
+              </div>
+              <div class="page-card-actions">
+                <a href="club.html" class="btn btn-primary" target="_blank" rel="noopener">
+                  👁️ Voir la page
+                </a>
+                <button class="btn btn-ghost btn-small" type="button">
+                  ✏️ Éditer (à relier)
+                </button>
+              </div>
+            </article>
+
+            <!-- Page galerie.html -->
+            <article class="page-card">
+              <div class="page-card-header">
+                <div>
+                  <div class="page-card-title">Galerie photos</div>
+                  <div class="page-card-file">Fichier : galerie.html</div>
+                </div>
+                <span class="pill">Images</span>
+              </div>
+              <div class="page-card-actions">
+                <a href="galerie.html" class="btn btn-primary" target="_blank" rel="noopener">
+                  👁️ Voir la page
+                </a>
+                <button class="btn btn-ghost btn-small" type="button">
+                  🖼️ Gérer les photos (à relier)
+                </button>
+              </div>
+            </article>
+
+            <!-- Page actualites.html -->
+            <article class="page-card">
+              <div class="page-card-header">
+                <div>
+                  <div class="page-card-title">Actualités</div>
+                  <div class="page-card-file">Fichier : actualites.html</div>
+                </div>
+                <span class="pill">News</span>
+              </div>
+              <div class="page-card-actions">
+                <a href="actualites.html" class="btn btn-primary" target="_blank" rel="noopener">
+                  👁️ Voir la page
+                </a>
+                <a href="actualites.html#admin" class="btn btn-ghost btn-small">
+                  📰 Gérer les actualités
+                </a>
+              </div>
+            </article>
+
+            <!-- Page contact.html -->
+            <article class="page-card">
+              <div class="page-card-header">
+                <div>
+                  <div class="page-card-title">Contact</div>
+                  <div class="page-card-file">Fichier : contact.html</div>
+                </div>
+                <span class="pill">Formulaire</span>
+              </div>
+              <div class="page-card-actions">
+                <a href="contact.html" class="btn btn-primary" target="_blank" rel="noopener">
+                  👁️ Voir la page
+                </a>
+                <button class="btn btn-ghost btn-small" type="button">
+                  📧 Gérer les demandes (à relier)
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- COLONNE DROITE : ACTUALITÉS -->
+        <aside class="card">
+          <div class="badge-news">Gestion rapide des actualités (maquette)</div>
+          <h2 class="card-title">Nouvelle actualité</h2>
+          <p class="card-sub">
+            Ceci est un formulaire <strong>visuel</strong> pour t’aider à préparer
+            tes news au format “journal”. Tu devras ensuite copier / coller le
+            contenu dans <strong>actualites.html</strong> ou dans ton futur système d’admin.
+          </p>
+
+          <form id="newsForm" onsubmit="event.preventDefault(); previewNews();">
+            <div class="field-group">
+              <label for="newsDate">Date affichée (ex : Septembre 2025)</label>
+              <input type="text" id="newsDate" placeholder="Ex : Septembre 2025" />
+            </div>
+
+            <div class="field-group">
+              <label for="newsTitle">Titre de l’actualité</label>
+              <input type="text" id="newsTitle" placeholder="Ex : Portes ouvertes de rentrée" />
+            </div>
+
+            <div class="field-group">
+              <label for="newsContent">Texte (court paragraphe)</label>
+              <textarea id="newsContent" placeholder="Texte de l’actualité…"></textarea>
+              <p class="help-text">
+                Garde un style “journal” : date, titre clair, petit paragraphe descriptif.
+              </p>
+            </div>
+
+            <div class="news-actions">
+              <button type="submit" class="btn btn-primary">
+                🔍 Prévisualiser le bloc
+              </button>
+              <button type="button" class="btn btn-ghost btn-small" onclick="resetNewsForm();">
+                ♻️ Réinitialiser
+              </button>
+              <a href="actualites.html" class="btn btn-ghost btn-small" target="_blank" rel="noopener">
+                📰 Ouvrir actualites.html
+              </a>
+            </div>
+          </form>
+
+          <div class="news-preview" id="newsPreviewWrapper" style="display:none;">
+            <p class="help-text" style="margin-bottom:0.4rem;">
+              Voici à quoi ressemblera ton bloc d’actualité. Tu peux recopier ce HTML dans <strong>actualites.html</strong>.
+            </p>
+            <div class="preview-item" id="newsPreview">
+              <!-- rempli en JS -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Draveil Tennis de Table – Administration</span>
+      <span>Maquette de tableau de bord – à connecter à ton futur back-office.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Année dynamique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Prévisualisation des actualités
+    function previewNews() {
+      const date = document.getElementById("newsDate").value.trim() || "Mois / Année";
+      const title = document.getElementById("newsTitle").value.trim() || "Titre de l’actualité";
+      const content = document.getElementById("newsContent").value.trim() || "Texte de l’actualité à compléter.";
+
+      const preview = document.getElementById("newsPreview");
+      const wrapper = document.getElementById("newsPreviewWrapper");
+
+      // HTML qui imite le style de ta page actualites.html (bloc type journal)
+      preview.innerHTML = `
+        <div class="news-date">${date}</div>
+        <div class="news-title">${title}</div>
+        <p>${content}</p>
+      `;
+      wrapper.style.display = "block";
+
+      // On affiche aussi dans la console un snippet HTML prêt à coller
+      console.log("Bloc à coller dans actualites.html :");
+      console.log(
+        '<div class="news-item">\\n' +
+        '  <div class="news-date">' + date + '</div>\\n' +
+        '  <div class="news-title">' + title + '</div>\\n' +
+        '  <p>' + content + '</p>\\n' +
+        '</div>'
+      );
+    }
+
+    function resetNewsForm() {
+      document.getElementById("newsForm").reset();
+      const wrapper = document.getElementById("newsPreviewWrapper");
+      wrapper.style.display = "none";
+    }
+  </script>
+</body>
+</html>

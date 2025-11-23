@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draveil Tennis de Table – Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Accueil du site Draveil Tennis de Table. Redirection vers la page principale draveiltt.html." />
+
+  <!-- Redirection automatique après 4 secondes -->
+  <meta http-equiv="refresh" content="4; url=draveiltt.html" />
+
+  <link rel="icon" href="images/logo-draveiltt.png" type="image/png" />
+
+  <style>
+    :root {
+      --bg-main: #020617;
+      --primary: #e11d2f;
+      --accent: #facc15;
+      --glass: rgba(15, 23, 42, 0.85);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(248,113,113,0.16), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(250,204,21,0.16), transparent 55%),
+        radial-gradient(circle at 50% 120%, #020617, #020617 60%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Fond grille + orbes lumineuses */
+
+    .grid-bg {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        linear-gradient(rgba(148,163,184,0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.13) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.21;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #f97373, transparent 60%);
+      opacity: 0.3;
+      filter: blur(2px);
+      pointer-events: none;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb.orb-yellow {
+      background: radial-gradient(circle at 70% 80%, #facc15, transparent 60%);
+      width: 320px;
+      height: 320px;
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+
+    .orb.orb-1 { top: -80px; left: -40px; }
+    .orb.orb-2 { bottom: -100px; right: -40px; }
+
+    @keyframes floatOrb {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+    }
+
+    /* CONTENU CENTRAL */
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      padding: 1.8rem;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 1.8rem;
+      padding: 2.2rem 2rem 1.9rem;
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.85),
+        0 0 0 1px rgba(15,23,42,0.9);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(248,113,113,0.24), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(250,204,21,0.16), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      animation: glow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0%   { opacity: 0.35; transform: translate3d(0,0,0); }
+      100% { opacity: 0.7;  transform: translate3d(-10px, 8px, 0); }
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        padding: 1.7rem 1.4rem 1.6rem;
+      }
+      .card-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* BLOC LOGO + TEXTE */
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 0.2rem 0.7rem 0.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+    }
+
+    .logo img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-text {
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #e5e7eb;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 3.4vw, 2.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #f97373, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .subtitle strong {
+      color: #e5e7eb;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.22rem 0.8rem;
+      border: 1px solid rgba(148,163,184,0.8);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #cbd5f5;
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.7));
+    }
+
+    /* PROGRESSION & BOUTON */
+
+    .progress-wrap {
+      max-width: 320px;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .progress-bar {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      overflow: hidden;
+      border: 1px solid rgba(31,41,55,0.9);
+    }
+
+    .progress-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      box-shadow: 0 0 14px rgba(248,113,113,0.8);
+      border-radius: 999px;
+      transform-origin: left center;
+      animation: loadBar 3.3s ease-out forwards;
+    }
+
+    @keyframes loadBar {
+      0%   { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-main {
+      border-radius: 999px;
+      border: none;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #111827;
+      cursor: pointer;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.9);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-main span {
+      font-size: 1.1rem;
+    }
+
+    .btn-main:hover {
+      filter: brightness(1.06);
+    }
+
+    .mini-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* CÔTÉ DROIT : BALLE DE PING-PONG */
+
+    .side-block {
+      text-align: right;
+    }
+
+    @media (max-width:720px) {
+      .side-block {
+        text-align: left;
+      }
+    }
+
+    .ball-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin-left: auto;
+      margin-bottom: 0.8rem;
+    }
+
+    @media (max-width:720px) {
+      .ball-wrap {
+        margin-left: 0;
+      }
+    }
+
+    /* Ombre au sol */
+    .ball-floor {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 120px;
+      height: 26px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(0,0,0,0.55), transparent 60%);
+      filter: blur(2px);
+      opacity: 0.9;
+    }
+
+    /* Balle de ping-pong blanche */
+    .ball {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 140px;
+      height: 140px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 22%, #ffffff, #f9fafb 40%, #e5e7eb 70%, #d1d5db 90%);
+      box-shadow:
+        0 18px 60px rgba(0,0,0,0.85),
+        0 0 40px rgba(148,163,184,0.6);
+      animation: floatBall 1.8s ease-in-out infinite alternate;
+    }
+
+    /* Reflet de lumière */
+    .ball::before {
+      content: "";
+      position: absolute;
+      top: 24%;
+      left: 30%;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.97), transparent 70%);
+      opacity: 0.95;
+    }
+
+    /* 3 étoiles sur la balle */
+    .ball::after {
+      content: "★★★";
+      position: absolute;
+      bottom: 26%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      color: #fbbf24; /* or doré sur balle blanche */
+      opacity: 0.95;
+    }
+
+    /* Légère ligne (design balle) */
+    .ball-line {
+      position: absolute;
+      inset: 28% 12%;
+      border-radius: 999px;
+      border: 2px solid rgba(148,163,184,0.4);
+      opacity: 0.8;
+      transform: rotate(-24deg);
+      pointer-events: none;
+    }
+
+    @keyframes floatBall {
+      0%   { transform: translate3d(-50%, 4px, 0); }
+      100% { transform: translate3d(-50%, -8px, 0); }
+    }
+
+    .side-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 260px;
+      margin-left: auto;
+    }
+
+    @media (max-width:720px) {
+      .side-text {
+        margin-left: 0;
+      }
+    }
+
+    .side-text strong {
+      color: #e5e7eb;
+    }
+
+    .info-line {
+      font-size: 0.78rem;
+      margin-top: 0.4rem;
+      opacity: 0.9;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.18);
+      margin-right: 0.3rem;
+    }
+
+    .countdown {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2 orb-yellow"></div>
+
+  <div class="wrapper">
+    <div class="card">
+      <div class="card-inner">
+        <!-- Colonne gauche -->
+        <div>
+          <div class="brand-row">
+            <div class="logo">
+              <img src="images/logo-draveiltt.png" alt="Logo Draveil Tennis de Table" />
+            </div>
+            <div class="brand-text">
+              <div class="brand-title">DRAVEIL TT</div>
+              <div class="brand-sub">Tennis de table à Draveil</div>
+            </div>
+          </div>
+
+          <h1><span>Bienvenue</span> au club</h1>
+          <p class="subtitle">
+            Tu vas être redirigé vers la <strong>page principale du site Draveil Tennis de Table</strong> :
+            actualités, équipes, galerie, infos et contact.
+          </p>
+
+          <div class="pill-row">
+            <div class="pill">Ping à Draveil</div>
+            <div class="pill">Compétitions vendredi & samedi</div>
+            <div class="pill">Jeunes & adultes</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Chargement de l’accueil…</span>
+              <span id="countLabel">4 s</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <p class="hint">
+            Tu seras automatiquement envoyé sur <strong>draveiltt.html</strong> dans quelques secondes.
+          </p>
+
+          <div class="actions">
+            <a href="draveiltt.html" class="btn-main">
+              <span>🏓</span> Accéder maintenant
+            </a>
+            <span class="mini-hint">…ou laisse la redirection faire le travail 😉</span>
+          </div>
+        </div>
+
+        <!-- Colonne droite -->
+        <div class="side-block">
+          <div class="ball-wrap">
+            <div class="ball-floor"></div>
+            <div class="ball"></div>
+            <div class="ball-line"></div>
+          </div>
+          <div class="side-text">
+            <p>
+              <strong>Draveil Tennis de Table</strong><br />
+              Un club convivial, tourné vers la progression, le plaisir de jouer
+              et la compétition du niveau départemental à la nationale.
+            </p>
+            <p class="info-line">
+              <span class="dot"></span>
+              Redirection dans <span class="countdown" id="countdown">4</span> secondes…
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sécurité : redirection JS au cas où la meta ne fonctionne pas
+    setTimeout(function () {
+      window.location.href = "draveiltt.html";
+    }, 4000);
+
+    // Compte à rebours
+    let seconds = 4;
+    const countdownEl = document.getElementById("countdown");
+    const countLabelEl = document.getElementById("countLabel");
+
+    const interval = setInterval(() => {
+      seconds--;
+      if (seconds <= 0) {
+        clearInterval(interval);
+      }
+      if (countdownEl) countdownEl.textContent = seconds;
+      if (countLabelEl) countLabelEl.textContent = seconds + " s";
+    }, 1000);
+  </script>
+</body>
+</html>

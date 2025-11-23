@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draveil Tennis de Table – Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Draveil Tennis de Table : club familial à Draveil, entraîné par Carlos Campar et présidé par Gilles Jaubard. Jeunes, adultes, loisirs et compétition." />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-soft: #15151f;
+      --primary: #e11d2f;
+      --primary-dark: #991b1b;
+      --accent: #facc15;
+      --text: #ffffff;
+      --muted: #cbd5f5;
+      --border: #374151;
+      --card: #111827;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827, #020617 60%),
+        radial-gradient(circle at bottom, #111827, #020617 80%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-size: 160% 160%;
+      animation: bgMove 22s ease-in-out infinite alternate;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -30%;
+      background: radial-gradient(circle at 10% 0%, rgba(248, 113, 113, 0.16), transparent 55%),
+                  radial-gradient(circle at 80% 100%, rgba(59, 130, 246, 0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: -1;
+      animation: glowShift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 50% 50%; }
+      100% { background-position: 100% 0%; }
+    }
+
+    @keyframes glowShift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-4%, 2%, 0) scale(1.05); }
+      100% { transform: translate3d(4%, -2%, 0) scale(1); }
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* --- HEADER --- */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 10, 15, 0.96),
+        rgba(12, 10, 15, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(107, 114, 128, 0.6);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-logo {
+      height: 48px;
+      width: auto;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 0.15rem 0.6rem 0.1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      animation: logoGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% {
+        box-shadow: 0 10px 30px rgba(248, 113, 113, 0.4);
+        transform: translateY(0);
+      }
+      50% {
+        box-shadow: 0 16px 45px rgba(248, 113, 113, 0.9);
+        transform: translateY(-1px);
+      }
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #f97373, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      position: relative;
+      padding-bottom: 0.25rem;
+      overflow: hidden;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: -110%;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: left 0.25s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      left: 0;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #ef44441f, #111827);
+      color: #fee2e2;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top left, #ef444433, #111827);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Lien Admin dans la barre principale */
+    .nav-admin {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      text-decoration: none;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #ef44441f, #111827);
+      color: #fee2e2;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-admin:hover {
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top left, #ef444433, #111827);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      color: #fff;
+    }
+
+    .nav-admin-icon {
+      font-size: 0.95rem;
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 22px;
+      height: 2px;
+      background: #f9fafb;
+      border-radius: 999px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .burger.active span:nth-child(1) {
+      transform: translateY(4px) rotate(40deg);
+    }
+    .burger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .burger.active span:nth-child(3) {
+      transform: translateY(-4px) rotate(-40deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.6rem 1.4rem 0.9rem;
+      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid rgba(75, 85, 99, 0.7);
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+    }
+
+    .mobile-menu a.active {
+      color: #fff;
+    }
+
+    /* Version mobile : lien admin bien visible */
+    .nav-admin-mobile {
+      margin-top: 0.4rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #ef44441f, #111827);
+      color: #fee2e2;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .nav-admin-mobile:hover {
+      background: radial-gradient(circle at top left, #ef444433, #111827);
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .burger {
+        display: flex;
+      }
+      .mobile-menu.show {
+        display: flex;
+      }
+    }
+
+    /* --- MAIN / SECTIONS --- */
+
+    main {
+      padding-top: 4.3rem;
+    }
+
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1.4rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 1.7rem 1.6rem 1.5rem;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0%, rgba(248, 113, 113, 0.11), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      border-color: rgba(248, 113, 113, 0.8);
+      background: rgba(15, 23, 42, 0.99);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    /* --- HERO --- */
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-stripes {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: linear-gradient(
+        120deg,
+        rgba(248, 113, 113, 0.8),
+        transparent 55%
+      );
+      mask-image: radial-gradient(circle at top left, black, transparent 75%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      background: rgba(24, 24, 27, 0.92);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-badge span {
+      font-size: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: linear-gradient(120deg, #fecaca, #fbbf24, #f97373, #bfdbfe);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: titleGradient 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-title span {
+      text-shadow: 0 0 18px rgba(248, 113, 113, 0.6);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-cta-group {
+        justify-content: center;
+      }
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-18deg);
+      opacity: 0;
+      transition: opacity 0.2s ease, left 0.4s ease;
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+      left: 120%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(
+        135deg,
+        var(--primary),
+        #f97373,
+        var(--accent)
+      );
+      color: #1f2933;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(31, 41, 55, 0.95);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hero-meta {
+        justify-content: center;
+      }
+    }
+
+    .hero-logo-card {
+      border-radius: 1.7rem;
+      padding: 1.1rem;
+      background: radial-gradient(circle at top, #ffffff, #fee2e2 60%);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-logo-inner {
+      border-radius: 1.4rem;
+      padding: 0.9rem;
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-logo-inner img {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-logo-tag {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 1.1rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(248, 113, 113, 0.95);
+      color: #111827;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.5;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(248, 113, 113, 0.7), transparent 60%);
+      animation: orbFloat 13s ease-in-out infinite alternate;
+    }
+
+    .hero-orb.orb1 {
+      width: 120px;
+      height: 120px;
+      top: 8%;
+      left: 10%;
+    }
+
+    .hero-orb.orb2 {
+      width: 160px;
+      height: 160px;
+      bottom: 8%;
+      right: 4%;
+      animation-delay: -4s;
+    }
+
+    .hero-orb.orb3 {
+      width: 90px;
+      height: 90px;
+      bottom: 18%;
+      left: 40%;
+      animation-delay: 2s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
+      50% { transform: translate3d(10px, -10px, 0) scale(1.05); opacity: 0.7; }
+      100% { transform: translate3d(-10px, 5px, 0) scale(0.95); opacity: 0.5; }
+    }
+
+    .floating-ball {
+      position: absolute;
+      top: 12%;
+      right: 15%;
+      font-size: 3rem;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.7));
+      animation: floatBall 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatBall {
+      0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-16px) translateX(4px) rotate(-8deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-orb,
+      .floating-ball {
+        display: none;
+      }
+    }
+
+    /* --- LISTES --- */
+
+    .list-check {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .list-check li::before {
+      content: "✓ ";
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    /* --- STATS --- */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1.1rem;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 1rem 1.1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    /* --- ÉQUIPES --- */
+
+    .team-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .team-tag {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      background: rgba(127, 29, 29, 0.4);
+    }
+
+    /* --- TARIFS --- */
+
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.3rem;
+    }
+
+    .tarif-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 1.1rem;
+      border: 1px solid rgba(75, 85, 99, 0.95);
+      padding: 1rem 1.2rem 1.1rem;
+    }
+
+    .tarif-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .tarif-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .tarif-detail {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* --- CARROUSEL (APERÇU GALERIE) --- */
+
+    .gallery-section {
+      position: relative;
+    }
+
+    .carousel-wrapper {
+      margin-top: 1.4rem;
+      border-radius: 1.6rem;
+      padding: 1rem;
+      background: radial-gradient(circle at top left, #fecaca33, #020617);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.3rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      max-height: 420px;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 4s ease;
+    }
+
+    .carousel:hover .carousel-slide img {
+      transform: scale(1.05);
+    }
+
+    .carousel-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.8rem 1rem;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9),
+        rgba(0, 0, 0, 0)
+      );
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .carousel-caption strong {
+      font-size: 0.95rem;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .carousel-btn {
+      pointer-events: auto;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: 0 0.7rem;
+      font-size: 1.2rem;
+      color: var(--text);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(156, 163, 175, 0.7);
+      border: none;
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+      );
+      transform: translateY(-1px);
+    }
+
+    /* --- FAQ / PARTENAIRES --- */
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 0.6rem 0;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 120px;
+      margin-top: 0.25rem;
+    }
+
+    .faq-toggle {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-left: 0.5rem;
+      color: var(--accent);
+    }
+
+    .partners-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+      font-size: 0.86rem;
+    }
+
+    .partner-pill {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.9);
+      background: rgba(17, 24, 39, 0.9);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .newsletter-form input {
+      flex: 1 1 180px;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(17, 24, 39, 0.95);
+      padding: 0.6rem 0.8rem;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.7);
+    }
+
+    .newsletter-form button {
+      border-radius: 999px;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #111827;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* --- ACTUALITÉS / VALEURS --- */
+
+    .news-item {
+      border-radius: 1.1rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .news-date {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #fecaca;
+      margin-bottom: 0.15rem;
+    }
+
+    .news-title {
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .values-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.6rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .values-list li::before {
+      content: "★ ";
+      color: var(--accent);
+      margin-right: 0.3rem;
+    }
+
+    .small {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* --- SOCIAL BAR & BACK TO TOP & MUSIC --- */
+
+    .social-bar {
+      position: fixed;
+      right: 1rem;
+      top: 45%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      z-index: 40;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .social-icon:hover {
+      background: rgba(30, 64, 175, 0.9);
+    }
+
+    @media (max-width: 900px) {
+      .social-bar {
+        display: none;
+      }
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fef2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 8.9rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 30% 20%, #22c55e, #15803d);
+      color: #ecfdf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      z-index: 45;
+      font-size: 1.2rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      animation: musicPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 55px rgba(16, 185, 129, 0.7); }
+    }
+
+    .music-toggle:hover {
+      transform: translateY(-1px) scale(1.03);
+      filter: brightness(1.05);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .music-toggle.active {
+      background: radial-gradient(circle at 30% 20%, #f97316, #ea580c);
+    }
+
+    /* --- CHATBOT --- */
+
+    .chatbot-toggle {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 4.4rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ecfdf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      z-index: 45;
+      font-size: 1.4rem;
+    }
+
+    .chatbot-window {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 4.4rem;
+      width: 320px;
+      max-width: calc(100% - 2rem);
+      height: 420px;
+      border-radius: 1.3rem;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 44;
+    }
+
+    .chatbot-window.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .chatbot-header {
+      padding: 0.7rem 0.9rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chatbot-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .chatbot-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #fee2e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #b91c1c;
+    }
+
+    .chatbot-title {
+      font-weight: 700;
+    }
+
+    .chatbot-status {
+      font-size: 0.7rem;
+      color: #fecaca;
+    }
+
+    .chatbot-close {
+      border: none;
+      background: transparent;
+      color: #fee2e2;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 0.8rem;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .chatbot-message {
+      max-width: 85%;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.9rem;
+    }
+
+    .chatbot-message.bot {
+      background: rgba(31, 41, 55, 1);
+      align-self: flex-start;
+    }
+
+    .chatbot-message.user {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      align-self: flex-end;
+    }
+
+    .chatbot-footer {
+      padding: 0.6rem 0.7rem;
+      border-top: 1px solid rgba(55, 65, 81, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .chatbot-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .chatbot-quick button {
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .chatbot-input-row {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .chatbot-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(17, 24, 39, 0.95);
+      padding: 0.45rem 0.8rem;
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .chatbot-send {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ecfdf5;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* --- FOOTER --- */
+
+    footer {
+      border-top: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 1.2rem 1.5rem 1.3rem;
+      background: #020617;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: #fecaca;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- SCROLL REVEAL --- */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- BARRE SOCIALE FLOTTANTE -->
+  <div class="social-bar">
+    <div class="social-icon" title="Facebook (lien à ajouter)">f</div>
+    <div class="social-icon" title="Instagram (lien à ajouter)">📸</div>
+    <div class="social-icon" title="Mail (lien à ajouter)">✉️</div>
+  </div>
+
+  <!-- Bouton retour en haut -->
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+  <!-- BOUTON MUSIQUE + AUDIO -->
+  <button class="music-toggle" id="musicToggle" aria-label="Musique d'accueil">
+    🎵
+  </button>
+  <audio id="bgMusic" loop>
+    <source src="audio/draveiltt-meditation.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- CHATBOT -->
+  <button class="chatbot-toggle" id="chatbotToggle" aria-label="Chat avec le club">
+    💬
+  </button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-header-left">
+        <div class="chatbot-avatar">🏓</div>
+        <div>
+          <div class="chatbot-title">Chat Draveil TT</div>
+          <div class="chatbot-status">Assistant infos club</div>
+        </div>
+      </div>
+      <button class="chatbot-close" id="chatbotClose">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chatbot-message bot">
+        Bonjour ! Je suis le chatbot de <strong>Draveil Tennis de Table</strong>.<br />
+        Pose ta question sur les <strong>horaires</strong>, les
+        <strong>tarifs</strong>, l’<strong>inscription</strong>, l’<strong>entraîneur Carlos Campar</strong>,
+        le <strong>président Gilles Jaubard</strong> ou les <strong>compétitions</strong> 👋
+        <br><br>
+        Pour une ambiance zen, tu peux cliquer sur le bouton <strong>🎵</strong> en bas à droite pour activer la musique.
+      </div>
+    </div>
+    <form class="chatbot-footer" id="chatbotForm">
+      <div class="chatbot-quick">
+        <button type="button" data-question="Quels sont les horaires ?">Horaires</button>
+        <button type="button" data-question="Comment m'inscrire au club ?">Inscription</button>
+        <button type="button" data-question="Qui est l'entraîneur ?">Entraîneur</button>
+        <button type="button" data-question="Où se trouve la salle ?">Où jouer ?</button>
+      </div>
+      <div class="chatbot-input-row">
+        <input
+          type="text"
+          class="chatbot-input"
+          id="chatbotInput"
+          placeholder="Écris ta question..."
+          autocomplete="off"
+        />
+        <button type="submit" class="chatbot-send">Envoyer</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <img
+          src="images/logo-draveiltt.png"
+          alt="Draveil Tennis de Table"
+          class="nav-logo"
+        />
+        <div class="nav-brand">
+          <span class="nav-brand-title">DRAVEIL TT</span>
+          <span class="nav-brand-sub">Tennis de table à Draveil</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#top" class="active">Accueil</a>
+        <a href="club.html">Le club</a>
+        <a href="#stats">Chiffres</a>
+        <a href="club.html#infos">Infos</a>
+        <a href="equipes.html">Équipes</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="actualite.html">Actualités</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+
+        <!-- Lien Admin mis en avant -->
+        <a href="admin.html" class="nav-admin">
+          <span class="nav-admin-icon">🔑</span>
+          Admin
+        </a>
+
+        <button class="nav-cta" onclick="window.location.href='contact.html'">
+          S’inscrire
+        </button>
+      </div>
+
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#top" class="active">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="#stats">Chiffres</a>
+      <a href="club.html#infos">Infos</a>
+      <a href="equipes.html">Équipes</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="actualite.html">Actualités</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+
+      <!-- Lien Admin bien visible en bas du menu -->
+      <a href="admin.html" class="nav-admin-mobile">
+        🔑 Espace administrateur
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg-stripes"></div>
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+      <div class="floating-ball">🏓</div>
+
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge">
+            <span>🏓</span>
+            Club de tennis de table à Draveil
+          </div>
+          <h1 class="hero-title">
+            Le <span>ping</span> pour tous,<br />au cœur de Draveil.
+          </h1>
+          <p class="hero-subtitle">
+            Club familial et dynamique : jeunes, adultes, loisirs et compétition.
+            Un seul entraîneur, <strong>Carlos Campar</strong>, et un président engagé,
+            <strong>Gilles Jaubard</strong>, pour faire vivre la passion du tennis de table.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn-primary" onclick="window.location.href='club.html#infos'">
+              Voir les créneaux
+            </button>
+            <button class="btn-ghost" onclick="window.location.href='galerie.html'">
+              Voir toute la galerie 🔥
+            </button>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Jeunes</strong> – école de ping & stages</span>
+            <span><strong>Adultes</strong> – loisirs & championnats</span>
+            <span><strong>Draveil</strong> – gymnases de la ville</span>
+          </div>
+        </div>
+
+        <div class="hero-logo-card">
+          <div class="hero-logo-inner">
+            <img
+              src="images/logo-draveiltt.png"
+              alt="Logo Draveil Tennis de Table"
+            />
+            <span class="hero-logo-tag">Club officiel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALEURS & POURQUOI DRAVEIL -->
+    <section class="reveal">
+      <div class="container">
+        <h2 class="section-title">Pourquoi <span>Draveil TT</span> ?</h2>
+        <p class="section-subtitle">
+          Un club avec une identité forte, une ambiance conviviale et une organisation claire.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Valeurs du club</h3>
+            <ul class="values-list">
+              <li>Respect des adversaires, des arbitres et des partenaires.</li>
+              <li>Convivialité : on progresse, mais on se fait plaisir.</li>
+              <li>Esprit d’équipe : victoire et défaite se partagent.</li>
+              <li>Formation : accompagner les jeunes dans la durée.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pour les débutants</h3>
+            <p>
+              Tu n’as jamais touché une raquette ou seulement en vacances ?
+              Pas de problème : Carlos propose des exercices simples et des
+              situations de jeu ludiques pour progresser vite.
+            </p>
+            <ul class="list-check">
+              <li>Groupes de niveaux pour ne pas être perdu.</li>
+              <li>Conseils sur le choix de raquette.</li>
+              <li>Possibilité d’essayer plusieurs séances.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pour les compétiteurs</h3>
+            <p>
+              Tu veux jouer en championnat, suivre tes points et monter de division ?
+              Draveil TT propose des séances orientées compétition et plusieurs équipes.
+            </p>
+            <ul class="list-check">
+              <li>Préparation des rencontres et débriefing.</li>
+              <li>Travail sur le service, le démarrage, le mental.</li>
+              <li>Suivi des résultats via les outils FFTT / SPID.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span>Chiffres</span> du club</h2>
+        <p class="section-subtitle">
+          Quelques indicateurs (exemples à adapter) pour illustrer l’activité de Draveil TT.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" data-target="80">0</div>
+            <div class="stat-label">Licenciés</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="1">0</div>
+            <div class="stat-label">Entraîneur – Carlos Campar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="1">0</div>
+            <div class="stat-label">Président – Gilles Jaubard</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-label">Créneaux hebdomadaires</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉQUIPES (TEASER, le détail est sur equipes.html) -->
+    <section id="equipes" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span>Équipes</span> & compétitions</h2>
+        <p class="section-subtitle">
+          Un aperçu des équipes engagées en championnat. Le détail est disponible dans la page <strong>Équipes</strong>.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Adultes</h3>
+            <p>
+              Plusieurs équipes adultes évoluent dans différents niveaux de
+              championnat. L’objectif : se faire plaisir en match tout en défendant
+              les couleurs de Draveil.
+            </p>
+            <div class="team-tags">
+              <span class="team-tag">Équipe 1 – niveau régional</span>
+              <span class="team-tag">Équipe 2 – départemental</span>
+              <span class="team-tag">Équipe 3 – départemental</span>
+              <span class="team-tag">Loisirs – sans compétition</span>
+            </div>
+            <p class="small" style="margin-top:0.6rem;">
+              Pour plus de détails (compositions, calendriers, résultats), consulte la page <strong>Équipes</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Jeunes</h3>
+            <p>
+              Les jeunes peuvent participer à des compétitions adaptées : individuels,
+              critériums, interclubs… encadrés par
+              <strong>Carlos Campar</strong>.
+            </p>
+            <ul class="list-check">
+              <li>Parcours progressif des débutants aux compétiteurs.</li>
+              <li>Possibilité de découvrir la compétition en douceur.</li>
+              <li>Accompagnement et conseils pendant les rencontres.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFS -->
+    <section id="tarifs" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span>Tarifs</span> & inscription</h2>
+        <p class="section-subtitle">
+          Exemple de grille tarifaire (à adapter avec les vrais montants et formules du club).
+        </p>
+
+        <div class="tarifs-grid">
+          <div class="tarif-card">
+            <div class="tarif-name">Jeunes (-18 ans)</div>
+            <div class="tarif-price">120 € / an</div>
+            <div class="tarif-detail">Licence FFTT incluse</div>
+            <ul class="list-check">
+              <li>Accès à tous les créneaux jeunes encadrés par Carlos.</li>
+              <li>Participation aux compétitions jeunes.</li>
+              <li>Stages vacances à tarif préférentiel.</li>
+            </ul>
+          </div>
+
+          <div class="tarif-card">
+            <div class="tarif-name">Adultes loisirs</div>
+            <div class="tarif-price">150 € / an</div>
+            <div class="tarif-detail">Licence promotionnelle ou tradi</div>
+            <ul class="list-check">
+              <li>Jeu libre sur les créneaux loisirs.</li>
+              <li>Accès aux tournois internes du club.</li>
+              <li>Possibilité de passer en compétition.</li>
+            </ul>
+          </div>
+
+          <div class="tarif-card">
+            <div class="tarif-name">Adultes compétition</div>
+            <div class="tarif-price">170 € / an</div>
+            <div class="tarif-detail">Licence traditionnelle</div>
+            <ul class="list-check">
+              <li>Entraînements dirigés avec Carlos.</li>
+              <li>Engagement en championnat FFTT.</li>
+              <li>Coaching sur certaines rencontres.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="small" style="margin-top:0.7rem;">
+          Ces tarifs sont des exemples. Remplace-les par la grille officielle Draveil TT
+          et ajoute un lien vers les documents d’inscription dans la page <strong>Contact</strong> ou <strong>Le club</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉS / ÉVÉNEMENTS -->
+    <section id="news" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span>Actualités</span> & événements</h2>
+        <p class="section-subtitle">
+          Quelques exemples de news que tu pourras mettre à jour pendant la saison.
+        </p>
+
+        <div class="grid-3">
+          <div class="news-item">
+            <div class="news-date">Exemple – Septembre</div>
+            <div class="news-title">Portes ouvertes de rentrée</div>
+            <p>
+              Séances d’essai gratuites pour jeunes et adultes. Viens avec des
+              baskets propres, le club prête les raquettes.
+            </p>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Exemple – Octobre</div>
+            <div class="news-title">Premier tour de championnat</div>
+            <p>
+              Les équipes de Draveil TT entrent en lice. Objectif : se faire plaisir
+              et lancer la saison sur de bons résultats.
+            </p>
+          </div>
+          <div class="news-item">
+            <div class="news-date">Exemple – Vacances</div>
+            <div class="news-title">Stage encadré par Carlos</div>
+            <p>
+              Stage de perfectionnement ouvert aux jeunes et aux adultes, avec
+              travail technique le matin et matchs l’après-midi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE / APERÇU -->
+    <section id="galerie-apercu" class="gallery-section reveal">
+      <div class="container">
+        <h2 class="section-title"><span>Aperçu</span> de la galerie</h2>
+        <p class="section-subtitle">
+          Un aperçu rapide de l’ambiance Draveil TT. Pour voir <strong>toutes les photos</strong>, clique sur le bouton ci-dessous ou sur l’onglet Galerie du menu.
+        </p>
+
+        <div class="carousel-wrapper">
+          <div class="carousel" id="carousel">
+            <div class="carousel-track" id="carouselTrack">
+              <div class="carousel-slide">
+                <img src="https://images.pexels.com/photos/1432035/pexels-photo-1432035.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                     alt="Salle de tennis de table avec plusieurs tables" />
+                <div class="carousel-caption">
+                  <div>
+                    <strong>Entraînement du soir</strong>
+                    <div>Salle prête, tables alignées, joueurs concentrés.</div>
+                  </div>
+                  <div>Draveil TT</div>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <img src="https://images.pexels.com/photos/843889/pexels-photo-843889.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                     alt="Raquettes et balle de tennis de table" />
+                <div class="carousel-caption">
+                  <div>
+                    <strong>Match serré</strong>
+                    <div>Services travaillés, tops enchaînés et belles oppositions.</div>
+                  </div>
+                  <div>Compétitions</div>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <img src="https://images.pexels.com/photos/209977/pexels-photo-209977.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                     alt="Balle de ping-pong au-dessus d’une table" />
+                <div class="carousel-caption">
+                  <div>
+                    <strong>La balle décisive</strong>
+                    <div>Un échange, un point, toute l’intensité du ping.</div>
+                  </div>
+                  <div>Ambiance club</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-controls">
+              <button class="carousel-btn" id="prevBtn" aria-label="Image précédente">‹</button>
+              <button class="carousel-btn" id="nextBtn" aria-label="Image suivante">›</button>
+            </div>
+          </div>
+
+          <div class="carousel-dots" id="carouselDots"></div>
+
+          <div style="margin-top:1rem; text-align:center;">
+            <button class="btn-primary" onclick="window.location.href='galerie.html'">
+              Ouvrir la galerie complète
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span>FAQ</span> – questions fréquentes</h2>
+        <p class="section-subtitle">
+          Quelques réponses rapides. Tu peux les adapter avec les vraies infos du club.
+        </p>
+
+        <div class="faq-grid">
+          <div class="card">
+            <h3>Questions pratiques</h3>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Faut-il déjà savoir jouer pour venir ?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Non, le club accueille les débutants complets comme les joueurs confirmés.
+                L’unique entraîneur, <strong>Carlos Campar</strong>, adapte les séances
+                en fonction des niveaux.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Peut-on essayer avant de s’inscrire ?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Oui, généralement plusieurs séances d’essai sont possibles. Renseigne-toi
+                auprès d’un responsable de salle ou contacte le président Gilles Jaubard.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Quel matériel faut-il apporter ?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Une tenue de sport, des chaussures propres pour la salle. Des raquettes
+                peuvent être prêtées au début et Carlos peut te conseiller pour l’achat.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Y a-t-il des entraînements pendant les vacances ?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                Selon les périodes, le club peut organiser des stages ou des séances
+                supplémentaires, encadrés par Carlos. Les infos sont envoyées aux joueurs.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Partenaires & newsletter</h3>
+            <p>
+              Le club peut s’appuyer sur des partenaires locaux et des soutiens institutionnels.
+              Ajoute ici les logos et liens de tes vrais partenaires.
+            </p>
+            <div class="partners-row">
+              <span class="partner-pill">Ville de Draveil</span>
+              <span class="partner-pill">Commerçants locaux</span>
+              <span class="partner-pill">Partenaires sportifs</span>
+              <span class="partner-pill">Autres sponsors</span>
+            </div>
+            <p style="margin-top:1rem;">
+              Reste informé(e) des tournois, stages et événements du club :
+            </p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Ton email pour la newsletter" />
+              <button type="submit">S’abonner</button>
+            </form>
+            <p class="small" style="margin-top:0.4rem;">
+              (Formulaire visuel – à relier à un outil de newsletter type Mailchimp, Brevo, etc.)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA CONTACT COURT -->
+    <section class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span>Contact</span> & essais</h2>
+        <p class="section-subtitle">
+          Tu veux faire un essai, poser une question ou t’inscrire ? Passe par la page <strong>Contact</strong>.
+        </p>
+        <div class="card">
+          <p>
+            Pour t’inscrire ou obtenir des informations détaillées (fiche d’inscription, documents, etc.),
+            rends-toi sur la page <strong>Contact</strong> via le menu ou en cliquant sur le bouton ci-dessous.
+          </p>
+          <button class="btn-primary" style="margin-top:1rem;" onclick="window.location.href='contact.html'">
+            Aller à la page Contact
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Draveil Tennis de Table – Tous droits réservés.</div>
+      <div>Site vitrine – maquette graphique personnalisable pour le club.</div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Année dynamique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menu burger
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("show");
+      burger.classList.toggle("active");
+    });
+    // Fermer le menu mobile au clic sur un lien
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("show");
+        burger.classList.remove("active");
+      });
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    const onScrollReveal = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      revealEls.forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          el.classList.add("show");
+        }
+      });
+    };
+    window.addEventListener("scroll", onScrollReveal);
+    onScrollReveal();
+
+    // Back to top
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 350) {
+        backToTopBtn.classList.add("show");
+      } else {
+        backToTopBtn.classList.remove("show");
+      }
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Stats counters
+    const statNumbers = document.querySelectorAll(".stat-number");
+    let statsAnimated = false;
+    function animateStats() {
+      if (statsAnimated) return;
+      const statsSection = document.getElementById("stats");
+      const rect = statsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.8) {
+        statsAnimated = true;
+        statNumbers.forEach((el) => {
+          const target = parseInt(el.getAttribute("data-target"), 10);
+          let current = 0;
+          const step = Math.max(1, Math.floor(target / 80));
+          const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(interval);
+            }
+            el.textContent = current;
+          }, 20);
+        });
+      }
+    }
+    window.addEventListener("scroll", animateStats);
+    animateStats();
+
+    // FAQ
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        item.classList.toggle("active");
+        const toggle = item.querySelector(".faq-toggle");
+        toggle.textContent = item.classList.contains("active") ? "−" : "+";
+      });
+    });
+
+    // CARROUSEL (aperçu)
+    const track = document.getElementById("carouselTrack");
+    const slides = Array.from(track.children);
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const dotsContainer = document.getElementById("carouselDots");
+
+    let currentIndex = 0;
+    const slideCount = slides.length;
+    let autoPlayInterval;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.classList.add("carousel-dot");
+      if (index === 0) dot.classList.add("active");
+      dot.dataset.index = index;
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.children);
+
+    function updateCarousel(index) {
+      currentIndex = (index + slideCount) % slideCount;
+      const offset = -currentIndex * 100;
+      track.style.transform = `translateX(${offset}%)`;
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+    }
+
+    function nextSlide() {
+      updateCarousel(currentIndex + 1);
+    }
+    function prevSlide() {
+      updateCarousel(currentIndex - 1);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetAutoplay();
+    });
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetAutoplay();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        updateCarousel(parseInt(dot.dataset.index, 10));
+        resetAutoplay();
+      });
+    });
+
+    function startAutoplay() {
+      autoPlayInterval = setInterval(nextSlide, 4500);
+    }
+    function resetAutoplay() {
+      clearInterval(autoPlayInterval);
+      startAutoplay();
+    }
+
+    const carousel = document.getElementById("carousel");
+    carousel.addEventListener("mouseenter", () => clearInterval(autoPlayInterval));
+    carousel.addEventListener("mouseleave", () => startAutoplay());
+
+    startAutoplay();
+
+    // MUSIQUE D'ACCUEIL
+    const musicToggle = document.getElementById("musicToggle");
+    const bgMusic = document.getElementById("bgMusic");
+    let musicStarted = false;
+
+    function updateMusicButton(isPlaying) {
+      if (isPlaying) {
+        musicToggle.classList.add("active");
+        musicToggle.textContent = "🔊";
+      } else {
+        musicToggle.classList.remove("active");
+        musicToggle.textContent = "🎵";
+      }
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (!bgMusic) return;
+
+      if (!musicStarted || bgMusic.paused) {
+        const playPromise = bgMusic.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              musicStarted = true;
+              updateMusicButton(true);
+            })
+            .catch((err) => {
+              console.log("Lecture audio bloquée ou erreur :", err);
+              alert("Impossible de lancer la musique. Vérifie que le fichier audio existe bien dans /audio/ et réessaie.");
+            });
+        } else {
+          musicStarted = true;
+          updateMusicButton(true);
+        }
+      } else {
+        bgMusic.pause();
+        updateMusicButton(false);
+      }
+    });
+
+    // CHATBOT
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotWindow = document.getElementById("chatbotWindow");
+    const chatbotClose = document.getElementById("chatbotClose");
+    const chatbotForm = document.getElementById("chatbotForm");
+    const chatbotInput = document.getElementById("chatbotInput");
+    const chatbotMessages = document.getElementById("chatbotMessages");
+    const quickButtons = document.querySelectorAll(".chatbot-quick button");
+
+    function toggleChatbot() {
+      chatbotWindow.classList.toggle("show");
+      if (chatbotWindow.classList.contains("show")) {
+        chatbotInput.focus();
+      }
+    }
+
+    chatbotToggle.addEventListener("click", toggleChatbot);
+    chatbotClose.addEventListener("click", toggleChatbot);
+
+    const knowledgeBase = [
+      {
+        keywords: ["horaire", "horaires", "creneau", "créneau", "heure", "ouvert"],
+        answer:
+          "Les horaires types sont décrits dans la partie <strong>Infos pratiques</strong> de la page <strong>Le club</strong>. En résumé :<br>- Lundi soir : adultes loisirs<br>- Mercredi : jeunes / école de ping<br>- Vendredi soir : adultes compétition<br>- Samedi : rencontres & stages (horaires variables)."
+      },
+      {
+        keywords: ["inscription", "inscrire", "adhesion", "adhésion", "tarif", "prix"],
+        answer:
+          "Pour t’inscrire, regarde la section <strong>Tarifs & inscription</strong> puis utilise la page <strong>Contact</strong> du site pour joindre le club ou déposer ton dossier."
+      },
+      {
+        keywords: ["entraineur", "entraîneur", "coach", "carlos"],
+        answer:
+          "L’entraîneur unique du club est <strong>Carlos Campar</strong>. Il s’occupe des jeunes, des adultes loisirs et des séances compétition."
+      },
+      {
+        keywords: ["president", "président", "gilles", "jaubard"],
+        answer:
+          "Le président de Draveil Tennis de Table est <strong>Gilles Jaubard</strong>. Il coordonne la vie du club et les relations avec la ville."
+      },
+      {
+        keywords: ["niveau", "debutant", "débutant", "confirmé", "classement"],
+        answer:
+          "Tous les niveaux sont acceptés : débutants complets, joueurs loisirs ou compétiteurs classés. Les groupes sont organisés pour que chacun progresse à son rythme."
+      },
+      {
+        keywords: ["materiel", "matériel", "raquette", "balle", "balles", "tenue"],
+        answer:
+          "Il faut une tenue de sport et des chaussures propres pour la salle. Le club peut prêter des raquettes au début et te conseiller pour l’achat d’un matériel adapté à ton niveau."
+      },
+      {
+        keywords: ["adresse", "ou se trouve", "où se trouve", "ou jouer", "où jouer", "lieu", "salle", "gymnase"],
+        answer:
+          "Les séances se déroulent dans les gymnases de la ville de Draveil. Les lieux exacts sont détaillés dans la partie <strong>Infos pratiques</strong> de la page <strong>Le club</strong>."
+      },
+      {
+        keywords: ["competition", "compétition", "championnat", "match", "equipe", "équipe"],
+        answer:
+          "Le club engage plusieurs équipes en <strong>championnat</strong> (adultes et jeunes). Tu peux jouer en loisirs uniquement ou rejoindre une équipe selon ton niveau et ta motivation."
+      },
+      {
+        keywords: ["vacances", "stage", "stages"],
+        answer:
+          "Pendant certaines vacances, des <strong>stages encadrés par Carlos</strong> peuvent être organisés. Les dates sont généralement annoncées dans la section <strong>Actualités</strong> et par mail."
+      },
+      {
+        keywords: ["licence", "fftt", "spid"],
+        answer:
+          "L’adhésion comprend une <strong>licence FFTT</strong> (promotionnelle ou traditionnelle selon ton choix). Les résultats officiels sont visibles sur les outils FFTT / SPID."
+      },
+      {
+        keywords: ["contact", "mail", "email", "telephone", "téléphone"],
+        answer:
+          "Pour nous contacter, utilise la page <strong>Contact</strong> du site où tu trouveras un formulaire et/ou les coordonnées (mail, téléphone) fournies par le club."
+      },
+      {
+        keywords: ["essai", "essayer", "essais", "venir"],
+        answer:
+          "Tu peux en général faire plusieurs <strong>séances d’essai</strong> sans engagement. Viens pendant un créneau adapté (jeunes ou adultes) et présente-toi à Carlos ou à un responsable, ou écris-nous via la page <strong>Contact</strong>."
+      },
+      {
+        keywords: ["parking", "voiture", "stationnement"],
+        answer:
+          "Les gymnases de Draveil disposent en général de solutions de stationnement à proximité. Les détails précis peuvent être ajoutés dans la partie <strong>Infos pratiques</strong> de la page <strong>Le club</strong>."
+      },
+      {
+        keywords: ["bonjour", "salut", "bonsoir"],
+        answer:
+          "Bonjour 👋 ! Comment puis-je t’aider ? Tu peux me poser des questions sur les horaires, les tarifs, l’inscription, Carlos, Gilles, les compétitions…"
+      },
+      {
+        keywords: ["merci", "thanks"],
+        answer:
+          "Avec plaisir 😊 ! Si tu as d’autres questions, n’hésite pas."
+      }
+    ];
+
+    function addMessage(text, sender = "bot") {
+      const div = document.createElement("div");
+      div.classList.add("chatbot-message", sender);
+      div.innerHTML = text;
+      chatbotMessages.appendChild(div);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getBotReply(message) {
+      const msg = message.toLowerCase();
+
+      for (const entry of knowledgeBase) {
+        if (entry.keywords.some((kw) => msg.includes(kw))) {
+          return entry.answer;
+        }
+      }
+
+      return "Merci pour ta question 🙌. Je n’ai pas une réponse précise programmée pour ça, mais tu peux regarder les pages <strong>Le club</strong>, <strong>Équipes</strong>, <strong>Galerie</strong>, <strong>Tarifs</strong> et <strong>Contact</strong> pour trouver l’information ou nous écrire.";
+    }
+
+    chatbotForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = chatbotInput.value.trim();
+      if (!value) return;
+      addMessage(value, "user");
+      chatbotInput.value = "";
+      setTimeout(() => {
+        const reply = getBotReply(value);
+        addMessage(reply, "bot");
+      }, 400);
+    });
+
+    quickButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.question;
+        addMessage(q, "user");
+        const reply = getBotReply(q);
+        setTimeout(() => addMessage(reply, "bot"), 300);
+      });
+    });
+  </script>
+</body>
+</html>

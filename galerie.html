@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draveil Tennis de Table – Galerie photos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Galerie photos du club Draveil Tennis de Table : entraînements, compétitions, jeunes, ambiance et évènements." />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --primary: #e11d2f;
+      --primary-dark: #991b1b;
+      --accent: #facc15;
+      --text: #ffffff;
+      --muted: #cbd5f5;
+      --border: #374151;
+      --card: #111827;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827, #020617 60%),
+        radial-gradient(circle at bottom, #111827, #020617 80%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 10, 15, 0.96),
+        rgba(12, 10, 15, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(107, 114, 128, 0.6);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      height: 48px;
+      width: auto;
+      border-radius: 999px;
+      background: #ffffff;
+      padding: 0.15rem 0.6rem 0.1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #f97373, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      position: relative;
+      padding-bottom: 0.25rem;
+      overflow: hidden;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: -110%;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: left 0.25s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      left: 0;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-cta {
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      background: radial-gradient(circle at top left, #ef44441f, #111827);
+      color: #fee2e2;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 22px;
+      height: 2px;
+      background: #f9fafb;
+      border-radius: 999px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.6rem 1.4rem 0.9rem;
+      background: rgba(15, 23, 42, 0.98);
+      border-bottom: 1px solid rgba(75, 85, 99, 0.7);
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .burger {
+        display: flex;
+      }
+      .mobile-menu.show {
+        display: flex;
+      }
+    }
+
+    main {
+      padding-top: 4.5rem;
+    }
+
+    section {
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--muted);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-color: transparent;
+      color: #111827;
+    }
+
+    /* Zone upload */
+
+    .gallery-upload {
+      margin-bottom: 1.8rem;
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .upload-label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .upload-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .upload-input {
+      border-radius: 999px;
+      padding: 0.3rem 0.6rem;
+      background: #020617;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .upload-select {
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      background: #020617;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .upload-help {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #020617;
+      cursor: pointer;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      border-color: rgba(248, 113, 113, 0.7);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.6rem;
+      border-radius: 999px;
+      padding: 0.18rem 0.55rem;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    .gallery-type {
+      position: absolute;
+      right: 0.7rem;
+      top: 0.6rem;
+      border-radius: 999px;
+      padding: 0.18rem 0.55rem;
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    /* COPYRIGHT sur chaque vignette */
+
+    .gallery-copy {
+      position: absolute;
+      right: 0.7rem;
+      bottom: 0.6rem;
+      border-radius: 999px;
+      padding: 0.18rem 0.55rem;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+    }
+
+    /* Lightbox */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+    }
+
+    .lightbox.show {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 80vh;
+      position: relative;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-caption {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.96);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .lightbox-meta-right {
+      text-align: right;
+      font-size: 0.78rem;
+    }
+
+    .lightbox-copy {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 0.4rem;
+      right: 0.5rem;
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.85);
+      color: #e5e7eb;
+      font-size: 1rem;
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 1.2rem;
+    }
+
+    .lightbox-prev {
+      left: 0.7rem;
+    }
+
+    .lightbox-next {
+      right: 0.7rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: #fff;
+    }
+
+    footer {
+      border-top: 1px solid rgba(75, 85, 99, 0.9);
+      padding: 1.2rem 1.5rem 1.3rem;
+      background: #020617;
+      margin-top: 1rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: #fecaca;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <img
+          src="images/logo-draveiltt.png"
+          alt="Draveil Tennis de Table"
+          class="nav-logo"
+        />
+        <div class="nav-brand">
+          <span class="nav-brand-title">DRAVEIL TT</span>
+          <span class="nav-brand-sub">Tennis de table à Draveil</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="draveiltt.html#top">Accueil</a>
+        <a href="club.html">Le club</a>
+        <a href="draveiltt.html#stats">Chiffres</a>
+        <a href="draveiltt.html#infos">Infos</a>
+        <a href="equipes.html">Équipes</a>
+        <a href="draveiltt.html#tarifs">Tarifs</a>
+        <a href="actualites.html">Actualités</a>
+        <a href="galerie.html" class="active">Galerie</a>
+        <a href="draveiltt.html#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Administrateur</a>
+        <button class="nav-cta" onclick="window.location.href='contact.html'">
+          S’inscrire
+        </button>
+      </div>
+
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="draveiltt.html#top">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="draveiltt.html#stats">Chiffres</a>
+      <a href="draveiltt.html#infos">Infos</a>
+      <a href="equipes.html">Équipes</a>
+      <a href="draveiltt.html#tarifs">Tarifs</a>
+      <a href="actualites.html">Actualités</a>
+      <a href="galerie.html" class="active">Galerie</a>
+      <a href="draveiltt.html#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html">Administrateur</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <a href="draveiltt.html#galerie-apercu" class="back-link">← Retour à l’accueil</a>
+        <h1 class="section-title"><span>Galerie</span> Draveil TT</h1>
+        <p class="section-subtitle">
+          Plonge dans l’ambiance du club : entraînements, compétitions, jeunes, moments forts et convivialité.
+          Remplace progressivement ces photos par les images réelles du club.
+        </p>
+
+        <div class="gallery-intro">
+          <p class="section-subtitle" style="margin-bottom:0;">
+            Clique sur un filtre pour ne voir qu’un type de photos (ex : <strong>Compétitions</strong> ou <strong>Jeunes</strong>),
+            puis clique sur une image pour l’afficher en grand.
+          </p>
+          <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="entrainement">Entraînements</button>
+            <button class="filter-btn" data-filter="competition">Compétitions</button>
+            <button class="filter-btn" data-filter="jeunes">Jeunes</button>
+            <button class="filter-btn" data-filter="ambiance">Ambiance</button>
+          </div>
+        </div>
+
+        <!-- BOUTON / INPUT D'AJOUT DE PHOTOS -->
+        <div class="gallery-upload">
+          <span class="upload-label">Ajouter des photos (ordinateur ou téléphone) :</span>
+          <div class="upload-controls">
+            <input
+              type="file"
+              id="photoUpload"
+              class="upload-input"
+              accept="image/*"
+              multiple
+            />
+            <select id="uploadCategory" class="upload-select">
+              <option value="entrainement">Entraînements</option>
+              <option value="competition">Compétitions</option>
+              <option value="jeunes">Jeunes</option>
+              <option value="ambiance" selected>Ambiance</option>
+            </select>
+          </div>
+          <p class="upload-help">
+            Les photos ajoutées sont affichées directement dans la galerie avec le copyright <strong>© DraveilTT</strong>.
+            Elles restent uniquement dans ton navigateur (pas d’envoi sur un serveur).
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Chaque item a data-type pour les filtres -->
+          <div class="gallery-item" data-type="entrainement">
+            <img src="https://images.pexels.com/photos/1432035/pexels-photo-1432035.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Salle d'entraînement avec plusieurs tables de ping-pong" />
+            <div class="gallery-label">Entraînement du soir</div>
+            <div class="gallery-type">Entraînement</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="competition">
+            <img src="https://images.pexels.com/photos/843889/pexels-photo-843889.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Raquettes et balle de tennis de table prêtes pour un match" />
+            <div class="gallery-label">Match de championnat</div>
+            <div class="gallery-type">Compétition</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="ambiance">
+            <img src="https://images.pexels.com/photos/209977/pexels-photo-209977.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Balle de ping-pong au-dessus d'une table de tennis de table" />
+            <div class="gallery-label">Balle décisive</div>
+            <div class="gallery-type">Ambiance</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="jeunes">
+            <img src="https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Jeune joueur concentré sur un échange" />
+            <div class="gallery-label">Jeune joueur</div>
+            <div class="gallery-type">Jeunes</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="entrainement">
+            <img src="https://images.pexels.com/photos/3431075/pexels-photo-3431075.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Joueur en action lors d'un entraînement" />
+            <div class="gallery-label">Travail du top spin</div>
+            <div class="gallery-type">Entraînement</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="competition">
+            <img src="https://images.pexels.com/photos/5435210/pexels-photo-5435210.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Match officiel de tennis de table avec arbitre" />
+            <div class="gallery-label">Rencontre officielle</div>
+            <div class="gallery-type">Compétition</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="ambiance">
+            <img src="https://images.pexels.com/photos/587040/pexels-photo-587040.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Joueurs discutant autour d'une table de ping-pong" />
+            <div class="gallery-label">Ambiance conviviale</div>
+            <div class="gallery-type">Ambiance</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+
+          <div class="gallery-item" data-type="jeunes">
+            <img src="https://images.pexels.com/photos/3660206/pexels-photo-3660206.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Groupe de jeunes en activité sportive" />
+            <div class="gallery-label">Groupe jeunes</div>
+            <div class="gallery-type">Jeunes</div>
+            <div class="gallery-copy">© DraveilTT</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Image précédente">‹</button>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">×</button>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+      <div class="lightbox-caption">
+        <div id="lightboxText"></div>
+        <div class="lightbox-meta-right">
+          <div id="lightboxType"></div>
+          <div class="lightbox-copy">© DraveilTT</div>
+        </div>
+      </div>
+    </div>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Image suivante">›</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Draveil Tennis de Table – Galerie photos.</div>
+      <div><a href="contact.html">Contacter le club</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burger && burger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("show");
+    });
+
+    // Filtres
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function applyFilter(filter) {
+      const galleryItems = document.querySelectorAll(".gallery-item");
+      galleryItems.forEach((item) => {
+        const type = item.dataset.type;
+        if (filter === "all" || filter === type) {
+          item.style.display = "";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyFilter(filter);
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxText = document.getElementById("lightboxText");
+    const lightboxType = document.getElementById("lightboxType");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+
+    let currentIndex = 0;
+    let itemsArray = [];
+
+    function refreshItemsArray() {
+      itemsArray = Array.from(document.querySelectorAll(".gallery-item"));
+      itemsArray.forEach((item, index) => {
+        item.onclick = () => openLightbox(index);
+      });
+    }
+
+    function openLightbox(index) {
+      const item = itemsArray[index];
+      if (!item) return;
+      const img = item.querySelector("img");
+      const label = item.querySelector(".gallery-label")?.textContent || "";
+      const type = item.querySelector(".gallery-type")?.textContent || "";
+
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxText.textContent = label;
+      lightboxType.textContent = type;
+      currentIndex = index;
+      lightbox.classList.add("show");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("show");
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + itemsArray.length) % itemsArray.length;
+      openLightbox(currentIndex);
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % itemsArray.length;
+      openLightbox(currentIndex);
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    lightboxPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showPrev();
+    });
+
+    lightboxNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showNext();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("show")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    });
+
+    // UPLOAD DE PHOTOS
+    const uploadInput = document.getElementById("photoUpload");
+    const uploadCategory = document.getElementById("uploadCategory");
+    const galleryGrid = document.getElementById("galleryGrid");
+
+    function addPhotoToGallery(src, labelText, type) {
+      const typeLabelMap = {
+        entrainement: "Entraînement",
+        competition: "Compétition",
+        jeunes: "Jeunes",
+        ambiance: "Ambiance"
+      };
+      const typeLabel = typeLabelMap[type] || "Ambiance";
+
+      const item = document.createElement("div");
+      item.classList.add("gallery-item");
+      item.dataset.type = type;
+      item.innerHTML = `
+        <img src="${src}" alt="${labelText}" />
+        <div class="gallery-label">${labelText || "Nouvelle photo"}</div>
+        <div class="gallery-type">${typeLabel}</div>
+        <div class="gallery-copy">© DraveilTT</div>
+      `;
+      galleryGrid.appendChild(item);
+      refreshItemsArray();
+      applyFilter(document.querySelector(".filter-btn.active").dataset.filter);
+    }
+
+    uploadInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      const type = uploadCategory.value || "ambiance";
+
+      files.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          addPhotoToGallery(ev.target.result, file.name, type);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Reset input pour pouvoir réuploader les mêmes fichiers si besoin
+      e.target.value = "";
+    });
+
+    // Initialisation
+    refreshItemsArray();
+  </script>
+</body>
+</html>
